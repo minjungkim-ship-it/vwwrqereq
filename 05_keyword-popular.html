@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · 인기 키워드</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@latest/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:transparent!important;}body{font-family:'Pretendard',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+:root{--red:#FF385C;--red-d:#D42B47;--red-l:#FFF0F3;--red-m:#FFD6DE;--bg:#fff;--bg2:#F6F7F9;--bg3:#EEEEF0;--t1:#1a1a1a;--t2:#4a4f59;--t3:#999;--border:#E5E7EC;--dark:#1C1C1E;--up:#FF385C;--down:#3B82F6;--new-bg:#FFF3CD;--new-c:#856404;}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1C1E;--bg2:#2C2C2E;--bg3:#3A3A3C;--t1:#F2F2F7;--t2:#AEAEB2;--t3:#636366;--border:#38383A;--red-l:#2D0F18;--red-m:#4D1525;--new-bg:#3D2E00;--new-c:#FFD60A;}}
+.sec-banner{display:flex;align-items:center;gap:10px;background:var(--dark);padding:14px 22px;border-radius:14px 14px 0 0;}
+.lbl{font-size:18px;font-weight:900;color:var(--red);}
+.div{width:1px;height:17px;background:rgba(255,255,255,.2);margin:0 2px;}
+.ttl{font-size:15px;font-weight:700;color:#fff;}
+.card{background:var(--bg2);border-radius:0 0 14px 14px;border:1px solid var(--border);border-top:none;padding:20px 20px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.ic-hd{display:flex;align-items:flex-start;gap:13px;margin-bottom:14px;}
+.ic-box{width:42px;height:42px;border-radius:11px;background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.ic-lbl{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;margin-bottom:3px;}
+.ic-ttl{font-size:15px;font-weight:700;color:var(--t1);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{background:var(--red-l);color:var(--red);font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid var(--red-m);}
+.sub-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.sub-title{font-size:14px;font-weight:700;color:var(--t1);}
+.date-bdg{font-size:12px;font-weight:600;background:var(--red-l);color:var(--red);padding:3px 10px;border-radius:7px;}
+.kw-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(20,auto);grid-auto-flow:column;gap:0;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.kw-cell{background:var(--bg);padding:8px 10px;display:flex;align-items:center;gap:7px;transition:background .15s;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.kw-cell:hover{background:var(--bg3);}
+.kw-cell:nth-child(8),.kw-cell:nth-child(28),.kw-cell:nth-child(48){box-shadow:0 1px 0 0 var(--border);}
+.rk{font-size:13px;font-weight:700;color:var(--t3);min-width:26px;}
+.rk.t{color:var(--red);}
+.nm{font-size:13px;font-weight:500;color:var(--t1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ch{font-size:12px;font-weight:700;margin-left:auto;white-space:nowrap;}
+.up{color:var(--up);}.dn{color:var(--down);}.fl{color:var(--t3);}
+.new-b{background:var(--new-bg);color:var(--new-c);font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;}
+.cta-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);gap:10px;}
+.cta-hint{font-size:13px;color:var(--t3);flex:1;}
+.cta-btn{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;transition:background .2s,transform .15s;white-space:nowrap;}
+.cta-btn:hover{background:var(--red-d);transform:translateY(-1px);}
+.play{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:9px;}
+.caption{display:none;}
+@media(max-width:480px){
+  .kw-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(30,auto);}
+  .kw-cell{padding:6px 8px;}
+  .rk{font-size:12px;min-width:22px;}
+  .nm{font-size:12px;}
+  .ch{font-size:11px;}
+}
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:0.15}}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:dot-pulse 1.8s ease-in-out infinite;}
+@media(prefers-color-scheme:dark){.sec-banner{border:1px solid rgba(255,255,255,.1);border-bottom:none;background:#111;}.card{border-color:rgba(255,255,255,.08);box-shadow:0 4px 16px rgba(0,0,0,.45);}}
+
+</style>
+</head><body>
+<div class="sec-banner"><span class="dot"></span><span class="lbl">Keyword</span><span class="div"></span><span class="ttl">인기 키워드</span></div>
+<div class="card">
+  <div class="ic-hd">
+    <div class="ic-box">⭐</div>
+    <div>
+      <div class="ic-lbl">● Weekly Keyword</div>
+      <div class="ic-ttl">2026년 6월 5주차 인기 키워드</div>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="sub-hd">
+    <span class="sub-title">● 6월 5주차 주간 인기 키워드 순위</span>
+    <span class="date-bdg">6.26 — 7.2</span>
+  </div>
+  <div class="kw-grid" id="kwGrid"></div>
+</div>
+
+<script>
+/* ★ DATA ZONE ★ */
+const CHIPS = ['카톡테마','크런치 말랑이','여름 상의','반팔셔츠','반팔 블라우스','기본티'];
+const TOP60 = [
+  {r:1,n:'반팔',c:'-'},{r:2,n:'나시',c:'▲1'},{r:3,n:'반바지',c:'▽1'},
+  {r:4,n:'반팔티',c:'-'},{r:5,n:'가방',c:'-'},{r:6,n:'말랑이',c:'▲4'},
+  {r:7,n:'바지',c:'▽1'},{r:8,n:'원피스',c:'▽1'},{r:9,n:'가디건',c:'-'},
+  {r:10,n:'블라우스',c:'▽2'},{r:11,n:'수영복',c:'▲2'},{r:12,n:'슬랑이',c:'▽1'},
+  {r:13,n:'여름 가디건',c:'▲1'},{r:14,n:'목걸이',c:'▲2'},{r:15,n:'버뮤다',c:'▽3'},
+  {r:16,n:'셔츠',c:'▽1'},{r:17,n:'치마',c:'-'},{r:18,n:'여름바지',c:'-'},
+  {r:19,n:'오프숄더',c:'▲2'},{r:20,n:'비키니',c:'▲9'},{r:21,n:'후드집업',c:'▽2'},
+  {r:22,n:'청바지',c:'▲2'},{r:23,n:'크런치 슬랑이',c:'▲11'},{r:24,n:'팔찌',c:'▲2'},
+  {r:25,n:'폰케이스',c:'▽3'},{r:26,n:'부츠컷',c:'▲5'},{r:27,n:'여름',c:'▽7'},
+  {r:28,n:'여름옷',c:'▽3'},{r:29,n:'반지',c:'▽1'},{r:30,n:'롱슬리브',c:'▽3'},
+  {r:31,n:'잠옷',c:'▲2'},{r:32,n:'아이폰 케이스',c:'-'},{r:33,n:'쪼리',c:'▲5'},
+  {r:34,n:'모자',c:'▲10'},{r:35,n:'필통',c:'▽5'},{r:36,n:'청반바지',c:'-'},
+  {r:37,n:'캡나시',c:'-'},{r:38,n:'상의',c:'▽15'},{r:39,n:'버뮤다 팬츠',c:'▽4'},
+  {r:40,n:'홀터넥',c:'-'},{r:41,n:'하객룩',c:'▽2'},{r:42,n:'부츠',c:'-'},
+  {r:43,n:'샌들',c:'-'},{r:44,n:'반팔셔츠',c:'▲15'},{r:45,n:'티셔츠',c:'▲10'},
+  {r:46,n:'롱치마',c:'▽1'},{r:47,n:'카톡테마',c:'▲62'},{r:48,n:'크런치 말랑이',c:'▲33'},
+  {r:49,n:'여름 상의',c:'▲18'},{r:50,n:'기본티',c:'▲12'},{r:51,n:'케이스',c:'▽3'},
+  {r:52,n:'키링',c:'▽2'},{r:53,n:'레이스 나시',c:'-'},{r:54,n:'파우치',c:'▽8'},
+  {r:55,n:'여름원피스',c:'▽4'},{r:56,n:'지갑',c:'▲1'},{r:57,n:'신발',c:'▽10'},
+  {r:58,n:'벨트',c:'▽9'},{r:59,n:'반팔 블라우스',c:'▲15'},{r:60,n:'양말',c:'▽8'},
+];
+
+/* 렌더링 */
+const ce=document.getElementById('chips');
+CHIPS.forEach(c=>{ce.innerHTML+=`<span class="chip">${c}</span>`;});
+const ge=document.getElementById('kwGrid');
+TOP60.forEach(d=>{
+  const isUp=d.c.startsWith('▲'),isDn=d.c.startsWith('▽'),isNew=d.c==='NEW';
+  const cls=isUp?'up':isDn?'dn':'fl';
+  const disp=isNew?'<span class="new-b">NEW</span>':d.c;
+  ge.innerHTML+=`<div class="kw-cell"><span class="rk${d.r<=3?' t':''}">${d.r}위</span><span class="nm">${d.n}</span><span class="ch ${cls}">${disp}</span></div>`;
+});
+/* iframe 높이 자동 조절 */
+function sendHeight(){
+  const h=document.body.scrollHeight;
+  window.parent.postMessage({type:'setHeight',height:h},'*');
+  window.parent.postMessage(JSON.stringify({id:'notion-embed',height:h}),'*');
+}
+window.addEventListener('load',sendHeight);
+window.addEventListener('resize',sendHeight);
+new ResizeObserver(sendHeight).observe(document.body);
+</script>
+</body></html>
